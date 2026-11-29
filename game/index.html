@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — Physics Sandbox</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">
+    <span class="logo">🧱</span>
+    <div>
+      <h1>Tumbleworks</h1>
+      <p class="tagline">Build it. Break it. Launch it. A physics sandbox.</p>
+    </div>
+  </div>
+  <div class="hud">
+    <span id="hud-mode" class="hud-chip">Free Play</span>
+    <span id="hud-parts" class="hud-chip">Parts 0</span>
+    <span id="hud-score" class="hud-chip score">Score 0</span>
+    <span id="hud-fps" class="hud-chip">60 fps</span>
+  </div>
+</header>
+
+<main id="layout">
+  <section id="stage">
+    <canvas id="game" width="1280" height="800"></canvas>
+    <div id="toast"></div>
+    <p id="hud-msg" class="hint">Click the canvas to place Wood. Drag parts with the Grab tool. Build, then break it!</p>
+  </section>
+
+  <aside id="panel">
+    <h2>Build</h2>
+    <div id="toolbar" class="materials"></div>
+
+    <h2>Tools</h2>
+    <div class="tools">
+      <button id="tool-spawn" class="tool-btn active">🖐 Spawn</button>
+      <button id="tool-grab" class="tool-btn">✋ Grab</button>
+      <button id="tool-weld" class="tool-btn">🔗 Weld</button>
+      <button id="tool-delete" class="tool-btn">🗑 Delete</button>
+      <button id="tool-explode" class="tool-btn">💥 Explode</button>
+    </div>
+
+    <h2>World</h2>
+    <div class="tools">
+      <button id="btn-wind" class="tool-btn">Wind: calm</button>
+      <button id="btn-gravity" class="tool-btn">Gravity: down</button>
+      <button id="btn-pause" class="tool-btn">⏸ Pause</button>
+      <button id="btn-clear" class="tool-btn">↺ Reset scene</button>
+      <button id="btn-boom" class="tool-btn danger">💣 Big boom</button>
+    </div>
+
+    <h2>Challenges</h2>
+    <div class="tools">
+      <button id="btn-free" class="tool-btn">🌳 Free play</button>
+      <button id="btn-bridge" class="tool-btn">🌉 Bridge the gap</button>
+      <button id="btn-launch" class="tool-btn">🚀 Launch the cart</button>
+      <button id="btn-drop" class="tool-btn challenge">⬇ Drop the weight</button>
+      <button id="btn-fire" class="tool-btn challenge">🔥 Launch!</button>
+    </div>
+
+    <div class="help">
+      <h2>How to play</h2>
+      <ul>
+        <li><b>Spawn</b> a material, then click the canvas to place it. Drag to hang a rope.</li>
+        <li><b>Grab</b> any part and throw it. <b>Weld</b> joins two parts with a steel link.</li>
+        <li><b>Bridge the gap:</b> span the hole in the floor, then drop the stone weight. Hold it 3 seconds for +500.</li>
+        <li><b>Launch the cart:</b> get the cart into the green target ring for +500.</li>
+        <li>Glass shatters, wood snaps, balloons float, bombs chain-react. Wind and gravity flip keep it chaotic.</li>
+        <li>Keys: <kbd>Space</kbd> pause · <kbd>G</kbd> gravity · <kbd>W</kbd> wind · <kbd>1–4</kbd> tools.</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  Tumbleworks — an original physics sandbox. Custom verlet engine, no libraries, no network. Built for make.fun.
+</footer>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
